@@ -137,11 +137,11 @@ footer{font-size:14px;color:var(--sub)}
 
 <script>{
 // Hier den Link zur .jar-Datei eintragen, sobald sie irgendwo liegt:
-const DOWNLOAD='https://github.com/ridi3e44/opel-client/releases/download/v1.23.0/opel-client-1.23.0.jar';
+const DOWNLOAD='opel-client-1.23.0.jar';
 // SHA-256 der Datei, sobald sie bei VirusTotal geprüft ist:
 const PRUEFUNG='';
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const dl=$('dl');dl.textContent=DOWNLOAD?'Opel Client laden':'Download kommt bald';if(DOWNLOAD)dl.href=DOWNLOAD;else dl.setAttribute('aria-disabled','true');
+const dl=$('dl');dl.textContent=DOWNLOAD?'Opel Client laden':'Download kommt bald';if(DOWNLOAD){dl.href=DOWNLOAD;dl.download=''}else dl.setAttribute('aria-disabled','true');
 
 $('vtt').textContent=PRUEFUNG?'Bericht von VirusTotal mit vielen Virenscannern':'Der Bericht von VirusTotal folgt in Kürze';if(PRUEFUNG)$('vt').href='https://www.virustotal.com/gui/file/'+PRUEFUNG;else $('vt').setAttribute('aria-disabled','true');
 
